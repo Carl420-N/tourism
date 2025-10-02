@@ -1,0 +1,482 @@
+/* 🌴 Base Styles */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #00bcd4, #ff7043); /* tropical ocean to sunset */
+  color: #fff;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 🌞 Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 188, 212, 0.85); /* semi-transparent aqua */
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffca28; /* golden */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li a {
+  position: relative;
+  text-decoration: none;
+  color: #fff;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: #ffca28;
+  transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover::after {
+  width: 100%;
+}
+
+/* 🖼️ Slider */
+.slider {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.card.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.card .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.details {
+  position: absolute;
+  bottom: 80px;
+  left: 60px;
+  max-width: 500px;
+  z-index: 2;
+}
+
+.details h2 {
+  font-size: 64px;
+  font-weight: bold;
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  color: #ffca28; /* golden yellow */
+  text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.details p {
+  font-size: 18px;
+  margin-top: 12px;
+  opacity: 0.95;
+  line-height: 1.5;
+  color: #fefefe;
+}
+
+/* 🔸 Progress bar */
+.progress {
+  position: absolute;
+  bottom: 30px;
+  left: 60px;
+  width: 300px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ff7043, #ffca28); /* sunset to golden */
+}
+
+/* 🗺️ Map Section */
+.map-section {
+  padding: 120px 60px;
+  background: linear-gradient(135deg, #008cff, #776c9f);
+  text-align: center;
+  color: #fff;
+}
+
+.map-section h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: #ffca28;
+}
+
+.map-section p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+  color: #fefefe;
+}
+
+.map-container {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* 🖼️ Gallery */
+.gallery-section {
+  padding: 120px 60px;
+  background: #00bcd4; /* aqua blue */
+  text-align: center;
+}
+
+.gallery-section h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #ffca28;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.07) rotate(-1.5deg);
+  box-shadow: 0 10px 30px rgba(0, 188, 212, 0.6);
+}
+
+/* 🍲 Culture & Foods */
+.culture-section {
+  padding: 120px 60px;
+  background: #ff7043; /* warm sunset orange */
+  color: #fff;
+  text-align: center;
+}
+
+.culture-section h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #ffca28;
+}
+
+.culture-card h3 {
+  color: #ffca28;
+}
+
+/* ⭐ Reviews */
+.reviews-section {
+  padding: 120px 60px;
+  background: #00bcd4; /* aqua blue */
+  color: #fff;
+  text-align: center;
+}
+
+.reviews-section h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: #ffca28;
+}
+
+.reviews-intro {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #fefefe;
+}
+
+.review-cards {
+  display: grid;
+  gap: 24px;
+}
+
+.review-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stars {
+  color: #ffca28;
+}
+
+/* 📬 Contact */
+.contact-section {
+  padding: 120px 60px;
+  background: linear-gradient(135deg, #0f2334, #000000);
+  color: #fff;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: #ffca28;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 15px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 8px;
+  outline: none;
+  font-size: 16px;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #ff7043;
+  box-shadow: 0 0 12px rgba(255, 112, 67, 0.5);
+}
+
+.contact-form button {
+  padding: 15px;
+  background: linear-gradient(135deg, #ff7043, #ffca28);
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  color: #fff;
+}
+
+.contact-form button:hover {
+  transform: scale(1.05);
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .details h2 { font-size: 36px; }
+  .details p { font-size: 16px; }
+  .navbar { padding: 15px 30px; }
+  .progress { width: 200px; left: 30px; }
+  .details { left: 30px; bottom: 50px; max-width: 90%; }
+}
+
+/* 🌌 Lightbox Styles */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+  animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  font-size: 42px;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lightbox-close:hover {
+  color: #ffca28;
+}
+/* ✅ Navbar */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-image {
+  width: 40px;
+  height: auto;
+}
+.logo-text {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* ✅ Reviews Section */
+.reviews-section {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #008cff, #776c9f);
+  font-family: 'Inter', sans-serif;
+}
+.reviews-section h2 {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+.reviews-intro {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin-bottom: 40px;
+}
+.review-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.review-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: left;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+.review-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #2c3e50;
+}
+.review-card p {
+  font-size: 1rem;
+  color: #555;
+  margin: 10px 0 15px;
+  line-height: 1.5;
+}
+.stars {
+  font-size: 1.2rem;
+  color: #f1c40f;
+}
+
+/* ✅ Culture & Foods Section */
+.culture-section {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #776c9f, #008cff);
+  font-family: 'Inter', sans-serif;
+}
+.culture-section h2 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+.culture-section p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+.culture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.culture-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.culture-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+}
+.culture-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.culture-card h3 {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin: 15px 0 10px;
+}
+.culture-card p {
+  font-size: 1rem;
+  color: #666;
+  padding: 0 15px 20px;
+  line-height: 1.5;
+}
